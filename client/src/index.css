@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e6c35a;
+    --navy: #060614;
+    --navy-mid: #0a0a1f;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-navy-900 text-white font-body antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(100, 80, 200, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #f0d080 0%, #c9a84c 50%, #a8872a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glassmorphism card */
+  .glass-card {
+    @apply rounded-2xl border border-white/5;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Gold bordered card */
+  .gold-card {
+    @apply rounded-2xl border border-gold-500/20;
+    background: linear-gradient(135deg, rgba(201, 168, 76, 0.05) 0%, rgba(10, 10, 31, 0.8) 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply relative overflow-hidden font-body font-medium tracking-wide px-6 py-3 rounded-xl text-navy-900 transition-all duration-200;
+    background: linear-gradient(135deg, #f0d080 0%, #c9a84c 100%);
+  }
+
+  .btn-primary:hover {
+    @apply scale-[1.02] shadow-lg;
+    box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35);
+  }
+
+  .btn-primary:active {
+    @apply scale-[0.98];
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed scale-100;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply font-body font-medium tracking-wide px-6 py-3 rounded-xl border border-white/10 text-white/70 hover:text-white hover:border-white/20 transition-all duration-200;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply font-body font-medium px-4 py-2 rounded-lg text-red-400 border border-red-500/20 hover:bg-red-500/10 hover:border-red-500/40 transition-all duration-200;
+  }
+
+  /* Form input */
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 font-body;
+    @apply focus:outline-none focus:border-gold-500/60 focus:ring-1 focus:ring-gold-500/20 transition-all duration-200;
+  }
+
+  /* Section label */
+  .section-label {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-gold-500/70;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-white/5 my-6;
+  }
+
+  /* Status badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  }
+
+  .badge-error {
+    @apply badge bg-red-500/10 text-red-400 border border-red-500/20;
+  }
+
+  .badge-info {
+    @apply badge bg-blue-500/10 text-blue-400 border border-blue-500/20;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.4); }
